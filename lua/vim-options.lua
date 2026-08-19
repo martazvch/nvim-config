@@ -7,6 +7,7 @@ vim.cmd("set shiftwidth=4")
 vim.cmd("set showtabline=0") -- 0: never
 
 vim.g.mapleader = " "
+vim.g.maplocalleader = ","
 vim.opt.smartindent = true
 vim.opt.wrap = false
 -- Dosen't keep highlight on searched words
@@ -83,10 +84,11 @@ vim.keymap.set("n", "yp", "^y}")
 vim.keymap.set("n", "<leader>y", "goyG<C-o>")
 
 -- Copies the lines, comment it and paste it under
--- It's a command as "yygccp" would be treated as a string
-vim.keymap.set("n", "<leader>p", function()
-    vim.cmd.normal("yygccp")
-end, { noremap = true, silent = true })
+-- Needs 'remap' because 'gcc' is a builtin keymap, remap allow recursive
+-- keymap execution
+vim.keymap.set("n", "<leader>p", "yygccp", { remap = true })
+-- 'x' mode is for visual mode only, 'v' includes select mode
+vim.keymap.set('x', '<leader>p', "ygvgc`]p", { remap = true })
 
 -- Registers
 -- Paste without replacing the copy buffer
@@ -135,38 +137,16 @@ vim.keymap.set("v", "<C-k>", ":m '<-2<CR>gv=gv", { silent = true })
 ---------------
 
 -- Begin replacement with word under cursor until EOF or whole file
-vim.keymap.set("n", "<leader>$", ":,$s/\\<<C-r><C-w>\\>/")
-vim.keymap.set("n", "<leader>ù", ":%s/\\<<C-r><C-w>\\>/")
+vim.keymap.set("n", "<leader>$", ":,$s/\\<<C-r><C-w>\\>//g<Left><Left>")
+vim.keymap.set("n", "<leader>ù", ":%s/\\<<C-r><C-w>\\>//g<Left><Left>")
 
 -- With no word boundary
-vim.keymap.set("n", "<leader>b$", ":,$s/<C-r><C-w>/")
-vim.keymap.set("n", "<leader>bù", ":%s/<C-r><C-w>/")
+vim.keymap.set("n", "<leader>b$", ":,$s/<C-r><C-w>//g<Left><Left>")
+vim.keymap.set("n", "<leader>bù", ":%s/<C-r><C-w>//g<Left><Left>")
 
 
--- Begin replacement in all file with selected text
+-- Begin replacement in all file with selected text with word boundary
 vim.keymap.set("v", "<leader>ù", function()
-    -- Yank the selected text (without affecting other yanks) and get it from the unnamed register
-    vim.cmd('normal! "vy')
-    -- Get the selected text in visual mode
-    local selected_text = vim.fn.escape(vim.fn.getreg('"'), "/\\")
-    -- Enter command-line mode and pre-fill with search and replace text
-    vim.api.nvim_feedkeys(":%s/" .. selected_text .. "/", "n", false)
-end, { desc = "Search and replace selected text" })
-
--- Begin replacement in current to end of file with selected text
-vim.keymap.set("v", "<leader>$", function()
-    -- Yank the selected text (without affecting other yanks) and get it from the unnamed register
-    vim.cmd('normal! "vy')
-    -- Get the selected text in visual mode
-    local selected_text = vim.fn.escape(vim.fn.getreg('"'), "/\\")
-    -- Enter command-line mode and pre-fill with search and replace text
-    vim.api.nvim_feedkeys(":,$s/" .. selected_text .. "/", "n", false)
-end, { desc = "Search and replace selected text" })
-
-
--- With word boundary
--- Begin replacement in all file with selected text
-vim.keymap.set("v", "<leader>bù", function()
     -- Yank the selected text (without affecting other yanks) and get it from the unnamed register
     vim.cmd('normal! "vy')
     -- Get the selected text in visual mode
@@ -176,13 +156,34 @@ vim.keymap.set("v", "<leader>bù", function()
 end, { desc = "Search and replace selected text" })
 
 -- Begin replacement in current to end of file with selected text
-vim.keymap.set("v", "<leader>b$", function()
+vim.keymap.set("v", "<leader>$", function()
     -- Yank the selected text (without affecting other yanks) and get it from the unnamed register
     vim.cmd('normal! "vy')
     -- Get the selected text in visual mode
     local selected_text = vim.fn.escape(vim.fn.getreg('"'), "/\\")
     -- Enter command-line mode and pre-fill with search and replace text
     vim.api.nvim_feedkeys(":,$s/\\<" .. selected_text .. "\\>/", "n", false)
+end, { desc = "Search and replace selected text" })
+
+
+-- Begin replacement in all file with selected text
+vim.keymap.set("v", "<leader>bù", function()
+    -- Yank the selected text (without affecting other yanks) and get it from the unnamed register
+    vim.cmd('normal! "vy')
+    -- Get the selected text in visual mode
+    local selected_text = vim.fn.escape(vim.fn.getreg('"'), "/\\")
+    -- Enter command-line mode and pre-fill with search and replace text
+    vim.api.nvim_feedkeys(":%s/" .. selected_text .. "/", "n", false)
+end, { desc = "Search and replace selected text" })
+
+-- Begin replacement in current to end of file with selected text
+vim.keymap.set("v", "<leader>b$", function()
+    -- Yank the selected text (without affecting other yanks) and get it from the unnamed register
+    vim.cmd('normal! "vy')
+    -- Get the selected text in visual mode
+    local selected_text = vim.fn.escape(vim.fn.getreg('"'), "/\\")
+    -- Enter command-line mode and pre-fill with search and replace text
+    vim.api.nvim_feedkeys(":,$s/" .. selected_text .. "/", "n", false)
 end, { desc = "Search and replace selected text" })
 
 -- Goes from: `foo.bar.call(arg)` to `arg`

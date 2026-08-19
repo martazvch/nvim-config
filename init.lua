@@ -53,8 +53,6 @@ vim.filetype.add({
 vim.cmd("packadd nvim.undotree")
 vim.keymap.set("n", "<leader>u", require("undotree").open)
 
-
-
 -- -- Kanagawa Wave highlight
 -- vim.api.nvim_set_hl(0, "ZigEnumLiteral", { fg = "#E6C384", bold = false })
 
@@ -73,6 +71,6 @@ vim.api.nvim_create_autocmd({ 'BufWinLeave' }, {
     callback = function()
         vim.keymap.set({ "n", "o", "x" }, "j", "j", {})
         vim.keymap.set({ "n", "o", "x" }, "k", "k", {})
-        vim.cmd([[unset wrap]])
+        vim.cmd([[set nowrap]])
     end,
 })
