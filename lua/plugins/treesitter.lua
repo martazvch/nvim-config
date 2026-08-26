@@ -5,7 +5,7 @@ return {
     config = function()
         require("nvim-treesitter").setup({
             auto_install = true,
-            ensure_installed = { "zig", "markdown", "markdown_inline" },
+            ensure_installed = { "zig", "rust", "markdown", "markdown_inline" },
         })
 
         -- Enable treesitter highlighting for filetypes not covered by nvim's own ftplugins

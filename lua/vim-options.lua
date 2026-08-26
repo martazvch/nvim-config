@@ -81,14 +81,7 @@ vim.keymap.set("n", "dp", "^d}")
 -- Copy paragraphe
 vim.keymap.set("n", "yp", "^y}")
 -- Copy all file
-vim.keymap.set("n", "<leader>y", "goyG<C-o>")
-
--- Copies the lines, comment it and paste it under
--- Needs 'remap' because 'gcc' is a builtin keymap, remap allow recursive
--- keymap execution
-vim.keymap.set("n", "<leader>p", "yygccp", { remap = true })
--- 'x' mode is for visual mode only, 'v' includes select mode
-vim.keymap.set('x', '<leader>p', "ygvgc`]p", { remap = true })
+vim.keymap.set("n", "<leader>y", "m`goyG``")
 
 -- Registers
 -- Paste without replacing the copy buffer
@@ -131,6 +124,17 @@ vim.keymap.set("n", "<C-j>", ":m .+1<CR>==", { silent = true })
 vim.keymap.set("n", "<C-k>", ":m .-2<CR>==", { silent = true })
 vim.keymap.set("v", "<C-j>", ":m '>+1<CR>gv=gv", { silent = true })
 vim.keymap.set("v", "<C-k>", ":m '<-2<CR>gv=gv", { silent = true })
+
+-- Duplicate lines
+vim.keymap.set("n", "<C-S-J>", "m`yyp``j")
+vim.keymap.set("n", "<C-S-K>", "m`yyp``k")
+vim.keymap.set("v", "<C-S-J>", "m`yp``j")
+vim.keymap.set("v", "<C-S-K>", "m`yp``k")
+
+-- Copies the lines, comment it and paste it under
+vim.keymap.set("n", "<leader>p", "m`yyp``gccj", { remap = true })
+-- 'x' mode is for visual mode only, 'v' includes select mode
+vim.keymap.set('x', '<leader>p', "ypgvgcj", { remap = true })
 
 ---------------
 -- Replacement

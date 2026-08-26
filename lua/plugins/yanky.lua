@@ -6,6 +6,9 @@ vim.keymap.set({ "n", "x" }, "gP", "<Plug>(YankyGPutBefore)")
 vim.keymap.set("n", "<c-p>", "<Plug>(YankyPreviousEntry)")
 vim.keymap.set("n", "<c-n>", "<Plug>(YankyNextEntry)")
 
+-- Allow to not move the cursor
+vim.keymap.set({ 'n', 'x' }, 'y', '<Plug>(YankyYank)')
+
 vim.keymap.set("n", "ty", ":Telescope yank_history<CR>")
 
 return {

@@ -43,13 +43,6 @@ vim.api.nvim_set_hl(0, "BlinkCmpKindText", { fg = p.springGreen })
 
 vim.cmd("hi Beacon guibg=grey")
 
-vim.filetype.add({
-    extension = {
-        ray = "rust",
-        rayn = "rust",
-    },
-})
-
 vim.cmd("packadd nvim.undotree")
 vim.keymap.set("n", "<leader>u", require("undotree").open)
 
@@ -73,4 +66,12 @@ vim.api.nvim_create_autocmd({ 'BufWinLeave' }, {
         vim.keymap.set({ "n", "o", "x" }, "k", "k", {})
         vim.cmd([[set nowrap]])
     end,
+})
+
+-- Ray
+vim.filetype.add({
+    extension = {
+        ray = "rust",
+        rayn = "rust",
+    },
 })
