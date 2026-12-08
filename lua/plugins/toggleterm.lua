@@ -10,9 +10,7 @@ return {
         if vim.loop.os_uname().sysname == "Windows_NT" then
             settings.shell = "powershell"
         else
-            settings.on_create = function(term)
-                vim.api.nvim_chan_send(term.job_id, "source ~/.zprofile\n")
-            end
+            settings.shell = vim.fn.exepath("fish")
         end
 
         require("toggleterm").setup(settings)

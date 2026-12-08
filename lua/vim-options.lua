@@ -20,6 +20,7 @@ vim.opt.fillchars = "eob: "
 vim.opt.clipboard = "unnamedplus"
 vim.keymap.set("i", "<C-v>", "<C-R>*")
 
+vim.opt.splitbelow = true
 vim.opt.splitright = true
 
 -- Use rg when using :grep!
@@ -93,6 +94,11 @@ vim.keymap.set("n", "C", '"_C')
 -- Select until end of line without \n
 vim.keymap.set("n", "v$", "vg_")
 
+-- Select parent/child Tresitter
+vim.keymap.set("n", "<M-p>", "viw")
+vim.keymap.set("x", "<M-p>", "an", { remap = true })
+vim.keymap.set("x", "<M-i>", "in", { remap = true })
+
 -- Inlay hint toggle
 vim.keymap.set({ "n", "v" }, "<leader>hi", ":lua vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled())<CR>")
 
@@ -127,9 +133,9 @@ vim.keymap.set("v", "<C-k>", ":m '<-2<CR>gv=gv", { silent = true })
 
 -- Duplicate lines
 vim.keymap.set("n", "<C-S-J>", "m`yyp``j")
-vim.keymap.set("n", "<C-S-K>", "m`yyp``k")
+vim.keymap.set("n", "<C-S-K>", "m`yyp``")
 vim.keymap.set("v", "<C-S-J>", "m`yp``j")
-vim.keymap.set("v", "<C-S-K>", "m`yp``k")
+vim.keymap.set("v", "<C-S-K>", "m`yp``")
 
 -- Copies the lines, comment it and paste it under
 vim.keymap.set("n", "<leader>p", "m`yyp``gccj", { remap = true })
@@ -209,6 +215,7 @@ vim.keymap.set("t", "<Esc>", "<C-\\><C-n>")
 
 -- Exit insert mode
 vim.keymap.set("i", "<M-e>", "<Esc>:w<CR>")
+vim.keymap.set("i", "kj", "<Esc>")
 
 -- Create an augroup for the yank highlighting
 local augroup = vim.api.nvim_create_augroup("YankHighlight", {})

@@ -1,5 +1,3 @@
-local action_state = require("telescope.actions.state")
-
 return {
     {
         "nvim-telescope/telescope.nvim",
@@ -23,15 +21,6 @@ return {
                 layout_config = { width = 0.8, height = 0.6 },
             })
 
-            -- With preview
-            local dropdown_preview = themes.get_dropdown({
-                layout_config = {
-                    width = 0.8,
-                    height = 0.6,
-                    preview_cutoff = 10,
-                },
-            })
-
             telescope.setup({
                 defaults = {
                     file_ignore_patterns = { "zig%-pkg/" },
@@ -47,52 +36,27 @@ return {
                     },
                     mappings = {
                         i = {
-                            ["<A-a>"] = function(prompt_bufnr)
-                                local entry = action_state.get_selected_entry()
-                                local path = entry.path or entry.filename
-                                if path then
-                                    actions.close(prompt_bufnr)
-                                    vim.cmd("let g:splitright_backup = &splitright")
-                                    vim.cmd("set splitright")
-                                    vim.cmd("vsplit " .. vim.fn.fnameescape(path))
-                                    vim.cmd("let &splitright = g:splitright_backup")
-                                    vim.cmd("unlet g:splitright_backup")
-                                end
-                            end,
                             ["<esc>"] = actions.close,
+                            ["<A-h>"] = actions.select_horizontal,
+                            ["<A-v>"] = actions.select_vertical,
+                            ["<A-k>"] = actions.move_selection_previous,
+                            ["<A-j>"] = actions.move_selection_next,
                             ["<C-n>"] = actions.cycle_history_next,
                             ["<C-p>"] = actions.cycle_history_prev,
-                        },
-                        n = {
-                            ["<A-a>"] = function(prompt_bufnr)
-                                local entry = action_state.get_selected_entry()
-                                local path = entry.path or entry.filename
-                                if path then
-                                    actions.close(prompt_bufnr)
-                                    vim.cmd("let g:splitright_backup = &splitright")
-                                    vim.cmd("set splitright")
-                                    vim.cmd("vsplit " .. vim.fn.fnameescape(path))
-                                    vim.cmd("let &splitright = g:splitright_backup")
-                                    vim.cmd("unlet g:splitright_backup")
-                                end
-                            end,
+                            ["<C-y>"] = function(bufnr) actions.preview_scrolling_up(bufnr) end,
+                            ["<C-e>"] = function(bufnr) actions.preview_scrolling_down(bufnr) end,
                         },
                     },
                 },
                 pickers = {
                     find_files = dropdown,
-                    -- live_grep = dropdown_preview,
-                    -- lsp_document_symbols = dropdown_preview,
-                    -- diagnostics = dropdown_preview,
-                    -- lsp_references = dropdown_preview,
-                    -- current_buffer_fuzzy_find = dropdown_preview,
                 },
                 extensions = {
                     fzf = {
                         fuzzy = true,
                         override_generic_sorter = true,
                         override_file_sorter = true,
-                        case_mode = "smart_case",
+                        case_mode = "ignore_case",
                     },
                     live_grep_args = {
                         auto_quoting = true,
@@ -114,7 +78,6 @@ return {
             telescope.load_extension("live_grep_args")
             telescope.load_extension("ui-select")
             telescope.load_extension("telescope-tabs")
-            telescope.load_extension("yank_history")
 
 
             -- Keymaps
@@ -123,7 +86,6 @@ return {
             vim.keymap.set("n", "ts", builtin.lsp_document_symbols, {})
             vim.keymap.set("n", "tr", builtin.lsp_references, {})
             vim.keymap.set("n", "tf", builtin.current_buffer_fuzzy_find, {})
-            -- vim.keymap.set("n", "td", builtin.diagnostics, {})
             -- Diags of current buffer
             vim.keymap.set("n", "td", function() builtin.diagnostics({ bufnr = 0 }) end, {})
             vim.keymap.set("n", "tz", function()
